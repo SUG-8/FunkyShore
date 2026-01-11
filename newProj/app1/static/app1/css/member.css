@@ -1,0 +1,118 @@
+/* MEMBER DASHBOARD CSS */
+:root {
+    --primary: #003566;
+    --secondary: #00A6FB;
+    --accent: #FFD60A;
+    --light: #ffffff;
+    --dark: #1a1a1a;
+    --gray: #f5f7fa;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(0,0,0,0.15);
+    --transition: 0.3s ease-in-out;
+}
+
+body {
+    background: var(--gray);
+    font-family: "Poppins", sans-serif;
+}
+
+/* NAVBAR */
+.member-nav {
+    background: var(--primary);
+    padding: 15px;
+}
+
+.member-nav .navbar-brand {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.member-nav .nav-link {
+    color: var(--light);
+    margin-left: 20px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.member-nav .nav-link:hover {
+    color: var(--accent);
+}
+
+.logout-link {
+    color: var(--accent) !important;
+}
+
+/* DASHBOARD */
+.member-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.dashboard-box {
+    background: var(--light);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+}
+
+.dashboard-box h2 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.section-title {
+    color: var(--primary);
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+.no-bookings {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+.dashboard-btn {
+    background: var(--secondary);
+    color: var(--light);
+    padding: 12px 25px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.dashboard-btn:hover {
+    background: #0090d8;
+}
+
+.bookbtn a{
+    font-style: none;
+    color: var(--primary);
+    
+}
+
+.bookbtn{
+    background: var(--accent);
+    border-radius: 10px;
+    border-color: var(--accent);
+    font-size: medium;
+    font-weight: bold;
+}
+
+/* LINK TO SAFETY HANDBOOOK*/
+.safety-link {
+    display: block;
+    margin-top: 10px;
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+}

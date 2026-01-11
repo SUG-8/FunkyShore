@@ -1,0 +1,29 @@
+{% extends 'member.html' %}
+
+{% load static %}
+
+{%block content%}
+<!-- THIS FILE DISPLAYS THE PAST BOOKING OF A USER -->
+<link rel="stylesheet" href="{% static 'app1/css/member.css' %}">
+
+<div class="member-container">
+    <div class="dashboard-box">
+        <h2>Your Past Bookings</h2>
+        <!-- IF THERE ARE PAST BOOKINGS THIS CODE ALLOWS IT TO BE DISPLAYED-->
+        {% if bookings %}
+            <ul class="list-group">
+                {% for booking in bookings %}
+                    <li class="list-group-item">
+                        <strong>{{ booking.activity }}</strong><br>
+                        {{ booking.booking_date }} at {{ booking.booking_time }}
+                    </li>
+                {% endfor %}
+            </ul>
+        
+        <!-- IF THERE ARE NO PAST BOOKINGS THIS IS DISPLAYED-->
+        {% else %}
+            <p>No past bookings.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

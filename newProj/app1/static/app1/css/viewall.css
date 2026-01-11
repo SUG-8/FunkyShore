@@ -1,0 +1,107 @@
+/* VIEWALL CSS */
+:root {
+    --primary: #003566;
+    --secondary: #00A6FB;
+    --accent: #FFD60A;
+    --light: #ffffff;
+    --dark: #1a1a1a;
+    --gray: #f5f7fa;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(0,0,0,0.15);
+    --transition: 0.3s ease-in-out;
+}
+
+body {
+    background: var(--gray);
+    font-family: "Poppins", sans-serif;
+}
+
+/* PAGE WRAPPER */
+.booking-wrapper {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 25px;
+}
+
+/* TABLE CONTAINER */
+.table-container {
+    background: var(--light);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+
+/* TABLE */
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.booking-table thead {
+    background: var(--primary);
+    color: var(--light);
+}
+
+.booking-table th {
+    padding: 14px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.booking-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    color: var(--dark);
+}
+
+/* ROW HOVER */
+.booking-table tbody tr:hover {
+    background: #eef6ff;
+}
+
+/* NO RESULTS */
+.no-results {
+    padding: 20px;
+    font-size: 1.1rem;
+    color: #666;
+}
+
+/* ACTION BUTTONS */
+.action-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+/* EDIT BUTTON */
+.edit-btn {
+    background: var(--secondary);
+    color: var(--light);
+}
+
+.edit-btn:hover {
+    background: #0090d8;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    background: #d9534f;
+    color: var(--light);
+}
+
+.delete-btn:hover {
+    background: #c9302c;
+}

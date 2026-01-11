@@ -1,0 +1,83 @@
+{% load static %}
+<!-- THIS FILE IS THE DASHBOARD PAGE FOR REGISTERED USERS WHO HAVE LOGGED IN-->
+
+<head>
+    <meta charset="UTF-8">
+    <title>Member Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'app1/css/member.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- BOOSTRAP LINKS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR-->
+<nav class="navbar navbar-expand-lg member-nav">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{%url 'member'%}">FunkyShore</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- NAVBAR ITEMS-->
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a href="{% url 'member' %}" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="{% url 'upcoming_bookings' %}" class="nav-link">Upcoming</a></li>
+                <li class="nav-item"><a href="{% url 'past_bookings' %}" class="nav-link">Past</a></li>
+                <li class="nav-item"><a href="{% url 'viewAll' %}" class="nav-link">All Bookings</a></li>
+                <li class="nav-item"><a href="{% url 'homepage' %}" class="nav-link logout-link">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+{% block content%}
+
+<!-- DASHBOARD STARTS HERE-->
+
+<div class="member-container">
+    <div class="dashboard-box">
+        <h2>Welcome, {{ request.user.first_name }}!</h2> <!-- WELCOMES USER WITH THE NAME THEY SIGNED UP WITH-->
+        <p>Your personalised FunkyShore dashboard</p>
+
+        <hr>
+
+        <h4 class="section-title">Upcoming Bookings</h4>
+<!--THE UPCOMING ACTIVITIES THE USER BOOKED WILL SHOW BELOW-->
+        {% if upcoming %}
+            <ul class="list-group mb-4">
+                {% for booking in upcoming %}
+                    <li class="list-group-item">
+                        <strong>{{ booking.activity }}</strong>  
+                        — {{ booking.booking_date }} at {{ booking.booking_time }}
+                    </li>
+                {% endfor %}
+            </ul>
+        <!-- IF THERE ARE NO BOOKINGS ATTACHED TO THE ACCOUNT THIS WILL BE DISPPLAYED-->    
+        {% else %}
+            <p class="no-bookings">You have no upcoming bookings.</p>
+        {% endif %}
+
+        <!-- THIS BUTTON WILL DIRECT THE USER TO A BOOKING PAGE FOR THEIR ACCOUNT-->
+        <button class="bookbtn"><a href="{% url 'book_logged' %}" class=" btn dashboard-btn">Book a New Activity</a></button>
+
+        <!-- THIS LINK DIRECTS TO THE SAFETY HANDBOOK PDF FOR FUNKY SHORE-->
+        <a href="{% static 'app1/images/safetyhandbook.pdf' %}" class="safety-link" target="_blank">
+            View Safety Information
+        </a>
+    </div>
+</div>
+
+{%endblock%}
+
+</body>
+
+<!-- JS LINK-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</html>

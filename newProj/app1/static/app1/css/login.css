@@ -1,0 +1,89 @@
+/* LOG IN CSS */
+:root {
+    --primary: #003566;
+    --secondary: #00A6FB;
+    --accent: #FFD60A;
+    --light: #ffffff;
+    --gray: #f5f7fa;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(0,0,0,0.15);
+    --transition: 0.3s ease-in-out;
+}
+
+/* PAGE BASE*/
+body {
+    background: var(--gray);
+    font-family: "Poppins", sans-serif;
+}
+
+/* LOGIN BOX*/
+.login-box {
+    background: var(--light);
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.login-box h2 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* FORM FIELDS */
+form label {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+form input {
+    padding: 10px;
+    border-radius: var(--radius);
+    border: 1px solid #ccc;
+    transition: var(--transition);
+}
+
+form input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 5px rgba(0, 166, 251, 0.4);
+    outline: none;
+}
+
+/*  BUTTONS*/
+.login-btn {
+    background: var(--secondary);
+    color: var(--light);
+    font-weight: 700;
+    padding: 10px;
+    border-radius: var(--radius);
+    border: none;
+    transition: var(--transition);
+}
+
+.login-btn:hover {
+    background: #0090d8;
+}
+
+.register-btn {
+    background: var(--accent);
+    color: var(--primary);
+    padding: 10px 25px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.register-btn:hover {
+    background: #ffca2c;
+}
+
+/* EXTRA SECTION*/
+.new h3 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.new p {
+    color: #444;
+}

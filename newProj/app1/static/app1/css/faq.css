@@ -1,0 +1,43 @@
+/*  FAQ CSS*/
+:root {
+    --primary: #003566;
+    --secondary: #00A6FB;
+    --accent: #FFD60A;
+    --light: #ffffff;
+    --dark: #1a1a1a;
+    --gray: #f5f7fa;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(0,0,0,0.15);
+    --transition: 0.3s ease-in-out;
+}
+/* FAQ STYLING */
+.faq-title {
+    color: var(--accent);
+    font-weight: bolder;
+
+}
+
+
+
+.accordion-button:not(.collapsed) {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+.accordion-item {
+    border: none;
+    margin-bottom: 20px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow:0 4px 18px #00356669;;
+}
+
+.accordion-body {
+    background: var(--gray);
+    color: var(--dark);
+}

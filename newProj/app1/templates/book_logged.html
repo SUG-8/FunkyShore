@@ -1,0 +1,154 @@
+{% extends 'member.html' %}
+{% load static %}
+
+{% block content %}
+<!-- THIS FILE ALLOWS LOGGED USERS TO BOOK AN ACTIVITY USING THEIR ACCOUNT-->
+
+<link rel="stylesheet" href="{% static 'app1/css/booking.css' %}">
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+
+    <div class="row booking-box shadow-lg p-4 rounded w-100">
+
+        <h2 class="text-center mb-4">Book Your FunkyShore Activity</h2>
+        <!-- THIS SENDS A MESSAGE BACK TO THE USER IF THE BOOKING IS SUCCESSFULL-->
+        {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        
+        <!-- IF THERE ARE ANY MISSING VALUES OR VALUES THAT ARE NOT FORMATTED CURRECTLY AN ERROR MESSAGE IS RETURNED-->    
+        {% if form.errors %}
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <!-- THE BEGINNING OF THE BOOKING FORM-->
+
+        <form method="POST" novalidate class="row">
+            {% csrf_token %}
+
+            <!-- LEFT SIDE: BOOKING FORM -->
+            <div class="col-md-7 border-end">
+
+                <!-- PERSONAL DETAILS OF USER -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>First Name</label>
+                        {{ form.first_name }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Last Name</label>
+                        {{ form.last_name }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Email</label>
+                    {{ form.email }}
+                </div>
+
+                <!-- DETAILS ON THE BOOKING -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Booking Date</label>
+                        {{ form.booking_date }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Booking Time</label>
+                        {{ form.booking_time }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Activity</label>
+                    {{ form.activity }}
+                </div>
+
+                <div class="mb-3">
+                    <label>Group Size</label>
+                    {{ form.group_size }}
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label>Child Tickets</label>
+                        {{ form.child_tickets }}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Adult Tickets</label>
+                        {{ form.adult_tickets }}
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label>Student Tickets</label>
+                        {{ form.student_tickets }}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label>Equipment</label>
+                    {{ form.equipment }}
+                </div>
+
+                <div class="mb-3">
+                    <label>Equipment Use Count </label><p>(If you selected equipment, choose how many people will be using it.)</p>
+                    {{ form.equipment_use_count }}
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE: PAYMENT SUMMARY -->
+             <!-- HERE THE PAYMENT IS AUTOMATICALLY CALCULATED BASED ON THE CALCULATION PROVIDED BY FUNKY SHORE
+              TotalActivityCost = BaseActivityRate + (EquipmentWearFactor x EquipmentUseCount) 
+             -->
+            <div class="col-md-5 ps-4">
+
+                <h4 class="mb-3">Payment Summary</h4>
+
+                {% if success %}
+                    <p><strong>Base Rate:</strong>{{booking.base_rate}}</p>
+
+                    <p><strong>Equipment Wear Cost:</strong> 
+                        £{{ booking.equipment.wear_factor_value }} × {{ booking.equipment_use_count }}
+                    </p>
+
+                    <h3><strong>Total Cost:</strong> £{{ booking.total_cost }}</h3>
+                {% else %}
+                    <p class="text-muted">Total cost will appear here after you submit your booking.</p>
+                {% endif %}
+
+                <button type="submit" class="btn w-100 booking-btn mt-4">
+                    Confirm Booking
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

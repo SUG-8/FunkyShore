@@ -1,0 +1,91 @@
+{% extends 'member.html' %}
+{% load static %}
+
+{% block content %}
+<!-- THIS FILE SHOWS LOGED USERS ALL THEIR BOOKINGS AND ALLOWS THEM TO EITHER EDIT UPCOMING ONES OR DELETE THEM-->
+<link rel="stylesheet" href="{% static 'app1/css/viewall.css' %}">
+
+<div class="booking-wrapper">
+
+    <!-- THIS SENDS A MESSAGE BACK TO THE USER IF THE BOOKING IS SUCCESSFULL-->
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+    <h2 class="page-title">All Your Bookings</h2>
+
+    <div class="table-container">
+        <!-- TABLE BEGINS-->
+        <table class="booking-table">
+            <!-- TABLE HEADERS-->
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Activity</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Group Size</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+
+            <!-- TABLE CONTECTS-->
+            <tbody>
+                {% for book in bookings %}
+                <tr>
+                    <td>{{ book.booking_id }}</td>
+                    <td>{{ book.first_name }}</td>
+                    <td>{{ book.last_name }}</td>
+                    <td>{{ book.email }}</td>
+                    <td>{{ book.activity }}</td>
+                    <td>{{ book.booking_date }}</td>
+                    <td>{{ book.booking_time }}</td>
+                    <td>{{ book.group_size }}</td>
+
+                    <td> <!-- THE EDITTING LINK-->
+                        {% if book.can_edit %}
+                            <a class="edit" href="{% url 'edit_booking' book.booking_id %}">
+                                <i class="bi text-success bi-pencil-square"></i>
+                            </a>
+                        {% else %}
+                            <span class="disabled-icon" title="Editing locked (less than 48 hours)">
+                                <i class="bi bi-lock-fill"></i>
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td> <!-- HERE USERS ARE ABLE TO DELETE BOOKINGS ONCE CLICKED-->
+                        {% if book.can_edit %}
+                            <a class="delete" href="{% url 'delete' book.booking_id %}">
+                                <i class="bi text-danger bi-trash3-fill"></i>
+                            </a>
+                        {% else %}
+                            <span class="disabled-icon" title="Deleting locked (less than 48 hours)">
+                                <i class="bi bi-lock-fill"></i>
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                <!-- IF THERE ARE NO BOOKINGS THIS IS DISPLAYED-->
+                {% empty %}
+                <tr>
+                    <td colspan="10" class="no-results">You have no bookings yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

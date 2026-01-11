@@ -1,0 +1,220 @@
+/* HOMEPAGE CSS*/
+:root {
+    --primary: #003566;
+    --secondary: #00A6FB;
+    --accent: #FFD60A;
+    --light: #ffffff;
+    --dark: #1a1a1a;
+    --gray: #f5f7fa;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(0,0,0,0.15);
+    --transition: 0.3s ease-in-out;
+}
+
+.bookbtn a{
+    font-style: none;
+    color: var(--primary);
+    
+}
+
+.bookbtn{
+    background: var(--accent);
+    border-radius: 10px;
+    border-color: var(--accent);
+    padding: 1em;
+    font-size: medium;
+    font-weight: bold;
+}
+
+/* GLOBAL RESETS*/
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: var(--gray);
+    color: var(--dark);
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    user-select: none;
+}
+
+/* NAVBAR*/
+.main-nav {
+    background: var(--primary);
+    padding: 15px 25px;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--accent) !important;
+}
+
+.nav-links .nav-link {
+    color: var(--light) !important;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links .nav-link:hover {
+    color: var(--accent) !important;
+}
+
+.btn-light {
+    background: var(--accent);
+    border: none;
+    font-weight: 600;
+    color: var(--primary);
+    transition: var(--transition);
+}
+
+.btn-light:hover {
+    background: #ffca2c;
+}
+
+.btn-outline-light:hover {
+    background: var(--accent);
+    color: var(--primary) !important;
+}
+
+/* ABOUT SECTION */
+.about-section {
+    position: relative;
+    width: 100%;
+}
+
+.about-container {
+    position: relative;
+}
+
+.about-image {
+    width: 100%;
+    height: 75vh;
+    object-fit: cover;
+    filter: brightness(65%);
+}
+
+.about-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--light);
+    padding: 20px;
+}
+
+.about-text h2 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.about-text p {
+    font-size: 1.4rem;
+}
+
+/*  MINI ACTIVITIES CAROUSEL */
+.activities-section {
+    padding: 60px 0;
+    background: var(--light);
+}
+
+.activities-section h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.small-carousel {
+    max-width: 650px;
+    margin: auto;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.activity-img {
+    height: 300px;
+    object-fit: cover;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.carousel-caption p {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.carospan {
+    background-color: #003566;
+    padding: 5%;
+    border-radius: 5px;
+}
+
+.activity-desc { 
+    width: 80%; 
+    max-width: 700px; 
+    margin: 0 auto; 
+    text-align: left;  
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;  
+    gap: 20px; 
+    margin-bottom: 3em;
+} 
+
+    .activity-desc p { 
+        text-align: left; 
+        width: 100%; 
+    }
+
+
+
+/* FOOTER*/
+.footer {
+    background: var(--primary);
+    color: var(--light);
+    padding: 50px 0;
+    margin-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px;
+    padding: 0 40px;
+}
+
+.footer h5 {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+}
+
+
+
+.copy {
+    color: var(--light);
+    font-size: 0.9rem;
+    padding-top: 20px;
+}
+

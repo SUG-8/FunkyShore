@@ -1,0 +1,38 @@
+{% extends 'member.html' %}
+
+{% load static %}
+
+{%block content%}
+<!-- THIS FILE DISPLAYS ALL THE UPCOMING ACTIVITIES LINKED TO THE USERS ACCOUNT-->
+<link rel="stylesheet" href="{% static 'app1/css/member.css' %}">
+
+<div class="member-container">
+    <div class="dashboard-box">
+        <h2>Your Upcoming Bookings</h2>
+
+        <!-- THIS WILL DISPLAY ALL THE UPCOMING BOOKINGS OF THE USER-->
+        {% if bookings %}
+            <ul class="list-group">
+                {% for booking in bookings %}
+                    <li class="list-group-item d-flex justify-content-center">
+                        <div>
+                            <strong>Activity: {{ booking.activity }}</strong><br>
+                            Date: {{ booking.booking_date }} at {{ booking.booking_time }} <br>
+                            Size: {{booking.group_size}} <br>
+                            Name: {{booking.first_name}} {{booking.last_name}} Contact: {{booking.email}}
+                        </div>
+                        {% if booking.id %}
+                            <a href="{% url 'edit_booking' booking.id %}" class="btn btn-sm btn-primary">Edit</a>
+                        {% endif %}
+
+                    </li>
+                {% endfor %}
+            </ul>
+          
+        <!-- IF THERE ARE NO UPCOMING BOOKINGS THIS IS DISPLAYED-->    
+        {% else %}
+            <p>No upcoming bookings.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

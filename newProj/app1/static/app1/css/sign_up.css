@@ -1,0 +1,100 @@
+/* SIGN UP CSS*/
+:root {
+    --primary: #003566;
+    --secondary: #00A6FB;
+    --accent: #FFD60A;
+    --light: #ffffff;
+    --gray: #f5f7fa;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(0,0,0,0.15);
+    --transition: 0.3s ease-in-out;
+}
+
+/* PAGE STYLING */
+body {
+    background: var(--gray);
+    font-family: "Poppins", sans-serif;
+}
+
+
+/* SIGNUP BOX */
+.signup-box {
+    background: var(--light);
+    width: 100%;
+    max-width: 450px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.signup-box h2 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* FORM FIELDS*/
+.container{
+    padding: 50px;
+}
+
+form p {
+    margin-bottom: 15px;
+    
+}
+
+form label {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--radius);
+    border: 1px solid #ccc;
+    transition: var(--transition);
+}
+
+form input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 5px rgba(0, 166, 251, 0.4);
+    outline: none;
+}
+
+/* BUTTONS*/
+.submit-btn {
+    background: var(--accent);
+    color: var(--primary);
+    font-weight: 700;
+    padding: 10px;
+    border-radius: var(--radius);
+    border: none;
+    transition: var(--transition);
+}
+
+.submit-btn:hover {
+    background: #ffca2c;
+}
+
+.login-btn {
+    background: var(--secondary);
+    color: var(--light);
+    padding: 10px 25px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.login-btn:hover {
+    background: #0090d8;
+}
+
+/* EXTRA SECTION*/
+.new h3 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.new p {
+    color: #444;
+}
